@@ -26,6 +26,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+!.env.e2e.example
 
 # Sqlite file database
 *.sqlite

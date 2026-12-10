@@ -1,0 +1,90 @@
+{
+  "permissions": [
+    "view:articles",
+    "create:articles",
+    "update:articles",
+    "delete:articles",
+    "view:users",
+    "create:users",
+    "update:users",
+    "delete:users",
+    "view:roles",
+    "create:roles",
+    "update:roles",
+    "delete:roles"
+  ],
+  "roles": [
+    {
+      "name": "admin",
+      "permissions": [
+        "view:articles",
+        "create:articles",
+        "update:articles",
+        "delete:articles",
+        "view:users",
+        "create:users",
+        "update:users",
+        "delete:users",
+        "view:roles",
+        "create:roles",
+        "update:roles",
+        "delete:roles"
+      ]
+    },
+    {
+      "name": "moderator",
+      "permissions": [
+        "view:articles",
+        "create:articles",
+        "update:articles",
+        "delete:articles"
+      ]
+    },
+    {
+      "name": "user",
+      "permissions": [
+        "view:articles"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "password": "test",
+      "role": "admin",
+      "isActivated": true
+    },
+    {
+      "username": "moderator",
+      "password": "test",
+      "role": "moderator",
+      "isActivated": true
+    },
+    {
+      "username": "user",
+      "password": "test",
+      "role": "user",
+      "isActivated": false
+    }
+  ],
+  "articles": [
+    {
+      "title": "Welcome to ExampleRBAC",
+      "content": "This article was seeded from the Helm chart's values.yaml.",
+      "isPublished": true,
+      "authorUsername": "admin"
+    },
+    {
+      "title": "Moderating content",
+      "content": "Moderators can edit and publish but can't manage users or roles.",
+      "isPublished": true,
+      "authorUsername": "moderator"
+    },
+    {
+      "title": "Draft from a regular user",
+      "content": "This article is unpublished and authored by an inactive user.",
+      "isPublished": false,
+      "authorUsername": "user"
+    }
+  ]
+}
