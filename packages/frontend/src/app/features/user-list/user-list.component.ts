@@ -8,6 +8,7 @@ import {
   switchMap,
   takeUntil,
 } from 'rxjs'
+import { ConfirmModalComponent } from '../../core/modals/confirm-modal/confirm-modal.component'
 import { UserEditorModalComponent } from '../../core/modals/user-editor-modal/user-editor-modal.component'
 import { HasPermissionDirective } from '../../directives/has-permission.directive'
 import { DTOUser } from '../../models/dto-user.model'
@@ -82,7 +83,7 @@ export class UserListComponent implements OnInit, OnDestroy {
 
   public deleteUser(id: number) {
     this._modalService.runModal(
-      UserEditorModalComponent,
+      ConfirmModalComponent,
       'delete:users',
       {
         title: 'Are you sure you want to remove this user?',

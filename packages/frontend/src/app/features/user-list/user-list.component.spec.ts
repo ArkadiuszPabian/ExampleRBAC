@@ -7,6 +7,7 @@ import {
   tick,
 } from '@angular/core/testing'
 import { of, Subject, throwError } from 'rxjs'
+import { ConfirmModalComponent } from '../../core/modals/confirm-modal/confirm-modal.component'
 import { UserEditorModalComponent } from '../../core/modals/user-editor-modal/user-editor-modal.component'
 import { DTOUser } from '../../models/dto-user.model'
 import { ApiUserService } from '../../services/api-user.service'
@@ -127,17 +128,39 @@ describe('UserListComponent', () => {
   })
 
   describe('deleteUser()', () => {
-    it('should call modalService.runModal with correct params and id', () => {
+    it('should ask for confirmation in the confirm modal, not the user editor', () => {
       const userId = 999
       component.deleteUser(userId)
 
       expect(modalServiceMock.runModal).toHaveBeenCalledWith(
-        UserEditorModalComponent,
+        ConfirmModalComponent,
         'delete:users',
         { title: 'Are you sure you want to remove this user?' },
         jasmine.any(Function),
         jasmine.any(Subject)
       )
+      expect(modalServiceMock.runModal).not.toHaveBeenCalledWith(
+        UserEditorModalComponent,
+        jasmine.anything(),
+        jasmine.anything(),
+        jasmine.anything(),
+        jasmine.anything()
+      )
+    })
+
+    it('should delete the chosen user once the deletion is confirmed', () => {
+      const userId = 999
+      const deleteResponse$ = of({})
+      apiUserServiceMock.deleteUser.and.returnValue(deleteResponse$)
+      component.deleteUser(userId)
+
+      const runModalArguments =
+        modalServiceMock.runModal.calls.mostRecent().args
+      const onConfirm = runModalArguments[3]
+      const confirmResult = onConfirm(true)
+
+      expect(apiUserServiceMock.deleteUser).toHaveBeenCalledOnceWith(userId)
+      expect(confirmResult).toBe(deleteResponse$)
     })
   })
 
