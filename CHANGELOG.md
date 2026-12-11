@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/ArkadiuszPabian/ExampleRBAC/compare/example-rbac-0.3.0...example-rbac-0.3.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **frontend:** confirm user deletion instead of opening the user editor ([3ef3c30](https://github.com/ArkadiuszPabian/ExampleRBAC/commit/3ef3c30871e846747e2b3ade709e56794f87c240))
+* **frontend:** confirm user deletion instead of opening the user editor ([fcbb35f](https://github.com/ArkadiuszPabian/ExampleRBAC/commit/fcbb35ff33e767fb6ab05bcdc639ee39e9a73481))
+
 ## [0.3.0](https://github.com/ArkadiuszPabian/ExampleRBAC/compare/example-rbac-0.2.1...example-rbac-0.3.0) (2026-05-09)
 
 
