@@ -19,16 +19,16 @@ permissions:
 jobs:
   images:
     runs-on: ubuntu-latest
-    env:
-      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.ref_name }}
     strategy:
       matrix:
         component: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve version from tag
-        run: echo "VERSION=${GITHUB_REF_NAME#example-rbac-v}" >> "$GITHUB_ENV"
+      - name: Resolve version from Chart.yaml
+        run: |
+          VERSION=$(awk '/^version:/ { gsub(/"/, "", $2); print $2; exit }' charts/example-rbac/Chart.yaml)
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
       - name: Lowercase owner for GHCR path
         run: echo "OWNER_LC=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
@@ -191,6 +191,21 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v4
 
+      - name: Package chart
+        run: helm package charts/example-rbac --destination .cr-release-packages
+
+      - name: Attach chart to the release-please release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          release_name="example-rbac-${CHART_VERSION}"
+          chart_package=".cr-release-packages/${release_name}.tgz"
+          if gh release view "$release_name" > /dev/null 2>&1; then
+            gh release upload "$release_name" "$chart_package" --clobber
+          else
+            echo "Release ${release_name} does not exist yet; chart-releaser will create it."
+          fi
+
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@v1.7.0
         env:
@@ -198,3 +213,5 @@ jobs:
         with:
           charts_dir: charts
           config: .cr.yaml
+          skip_packaging: true
+          skip_existing: true
