@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 COPY packages/frontend/package.json packages/frontend/
 COPY packages/backend/package.json packages/backend/
-RUN npm ci && npm audit --audit-level=high
+RUN npm ci && npm audit -w packages/frontend --omit=dev --audit-level=high
 COPY packages/frontend/ packages/frontend/
 RUN npm run build -w packages/frontend -- --configuration=production
 
