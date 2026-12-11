@@ -7,7 +7,10 @@
     "start:dev:frontend": "cd packages/frontend && ng serve",
     "start:dev:backend": "dotenvx run --ignore=MISSING_ENV_FILE -f .env -f .env.example -- nodemon packages/backend/server.js",
     "test": "npm run -ws --if-present test",
-    "e2e": "concurrently --kill-others --success first \"npm run start:dev:backend\" \"cd packages/frontend && ng serve --port 4200\" \"start-server-and-test http://localhost:4200 'cypress run --project packages/frontend-e2e --headless'\""
+    "start:e2e:backend": "dotenvx run -f .env.e2e.example -- node packages/backend/server.js",
+    "start:e2e": "concurrently --kill-others \"npm run start:e2e:backend\" \"npm run start:dev:frontend\"",
+    "cy:run": "cypress run --project packages/frontend-e2e --headless",
+    "e2e": "start-server-and-test start:e2e \"http://localhost:3000/api/healthz|http://localhost:4200\" cy:run"
   },
   "repository": {
     "type": "git",

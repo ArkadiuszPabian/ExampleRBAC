@@ -4,6 +4,6 @@ export default defineConfig({
   video: false,
   chromeWebSecurity: false,
   e2e: {
-    baseUrl: 'https://localhost:8443',
+    baseUrl: 'http://localhost:4200',
   },
 })
