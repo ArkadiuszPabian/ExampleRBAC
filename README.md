@@ -136,11 +136,21 @@ See `charts/example-rbac/values.yaml` for every option.
 
 Releases are automated with release-please and driven by [Conventional Commits](https://www.conventionalcommits.org/): `feat:` bumps the minor version, `fix:` the patch version, and `feat!:` the major version.
 
-1. release-please opens a release PR on `dev`, which updates `CHANGELOG.md`, `package.json` and `Chart.yaml`.
-2. Merging it creates the `v<version>` tag and a GitHub Release.
-3. `publish.yml` then pushes both images to GHCR and publishes the chart to GitHub Pages, all with the same version.
+1. After each `feat:` or `fix:` merge into `dev`, release-please opens a release PR that updates `CHANGELOG.md`, `package.json` and `Chart.yaml`, and enables auto-merge on it.
+2. Once the CI checks pass, the release PR merges itself, and release-please creates the `example-rbac-<version>` tag and a GitHub Release.
+3. The tag triggers `publish.yml`, which pushes both images to GHCR and publishes the chart to GitHub Pages, all with the same version.
 
-One-time repository setup: set GitHub Pages to deploy from the `gh-pages` branch, give Actions read and write permissions, and make the GHCR packages public after the first publish.
+release-please runs with a GitHub App token rather than `GITHUB_TOKEN`, because events created with `GITHUB_TOKEN` do not trigger other workflows.
+
+One-time repository setup:
+
+- Create a GitHub App with read and write access to Contents, Pull requests and Issues, and install it on this repository. Store its Client ID as the Actions variable `RELEASE_APP_CLIENT_ID` and its private key as the Actions secret `RELEASE_APP_PRIVATE_KEY`.
+- Enable "Allow auto-merge" in the repository settings.
+- Set GitHub Pages to deploy from the `gh-pages` branch, give Actions read and write permissions, and make the GHCR packages public after the first publish.
+
+## Continuous integration
+
+Every pull request into `dev` runs `ci.yml`: the `unit` job (`npm test`) and the `e2e` job (`npm run e2e`). Both must pass before the pull request can be merged.
 
 ## Stack
 
