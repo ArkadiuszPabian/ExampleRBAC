@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/ArkadiuszPabian/ExampleRBAC/compare/example-rbac-0.3.1...example-rbac-0.3.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update vulnerable dependencies ([ed4f517](https://github.com/ArkadiuszPabian/ExampleRBAC/commit/ed4f5170ef4d3c75f02c9b326636df97d496839f))
+* **deps:** update vulnerable dependencies and audit on pull requests ([b5a43b9](https://github.com/ArkadiuszPabian/ExampleRBAC/commit/b5a43b9f45ecb9e86750fcf10c6940e6eeb0a77b))
+
 ## [0.3.1](https://github.com/ArkadiuszPabian/ExampleRBAC/compare/example-rbac-0.3.0...example-rbac-0.3.1) (2026-12-11)
 
 
