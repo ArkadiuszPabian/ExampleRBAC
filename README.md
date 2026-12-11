@@ -150,7 +150,7 @@ One-time repository setup:
 
 ## Continuous integration
 
-Every pull request into `dev` runs `ci.yml`: the `unit` job (`npm test`) and the `e2e` job (`npm run e2e`). Both must pass before the pull request can be merged.
+Every pull request into `dev` runs `ci.yml`: the `unit` job (`npm test`), the `e2e` job (`npm run e2e`) and the `audit` job, which fails on high or critical advisories in the production dependencies of the backend or the frontend. All three must pass before the pull request can be merged. The Docker builds run the same audit.
 
 ## Stack
 
