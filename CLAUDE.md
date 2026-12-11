@@ -11,7 +11,7 @@
 ## Branches
 
 - `dev` is the default branch. Do not commit to it directly; use a branch such as `fix/...`, `feat/...`, `build/...` or `ci/...`.
-- Changes reach `dev` through pull requests, which must pass the `unit` and `e2e` checks from `ci.yml`.
+- Changes reach `dev` through pull requests, which must pass the `unit`, `e2e` and `audit` checks from `ci.yml`.
 - Release PRs from release-please merge themselves once the checks pass.
 
 ## Commands

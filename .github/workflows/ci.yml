@@ -25,6 +25,20 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Audit backend production dependencies
+        run: npm audit -w packages/backend --omit=dev --audit-level=high
+      - name: Audit frontend production dependencies
+        run: npm audit -w packages/frontend --omit=dev --audit-level=high
+
   e2e:
     name: e2e
     runs-on: ubuntu-latest
